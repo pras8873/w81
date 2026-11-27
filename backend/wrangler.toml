@@ -16,7 +16,7 @@ ALLOWED_EMAILS = ""                    # "me@gmail.com,friend@gmail.com"
 ALLOWED_DOMAINS = ""                   # "iitm.ac.in"
 
 # Output of: node gen-keys.mjs   (the PUBLIC key only)
-JWT_PUBLIC_JWK = '{"kty":"EC","crv":"P-256","x":"...","y":"...","kid":"..."}'
+JWT_PUBLIC_JWK = '{"key_ops":["verify"],"ext":true,"kty":"EC","x":"dcizHAFLmvAAFXpQ2WqGMWTTl2aj_AzCz2loMIVLXho","y":"b1A5-pBxhsvJ2Wj5YVhbQpDmec12cX_6AFtoVIogzxI","crv":"P-256","kid":"k-2026-11-27-8a1a3c56"}'
 
 # Which project id (from data-project in index.html) goes where.
 # "callback" is the endpoint on the project server that verifies the ticket.

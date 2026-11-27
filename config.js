@@ -5,7 +5,7 @@
 window.SITE_CONFIG = {
   // From Google Cloud Console -> APIs & Services -> Credentials -> OAuth client (Web).
   // Authorised JavaScript origin must include https://prashu.dev
-  GOOGLE_CLIENT_ID: "REPLACE_WITH_YOUR_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "575610715095-bipe7uhceve6hfs8cpjhto53ltlrb2d0.apps.googleusercontent.com",
 
   // Where backend/auth-worker.js is deployed. Must be a sub-domain of prashu.dev
   // so the session cookie counts as first-party. If you change this, also change
