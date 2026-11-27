@@ -1,0 +1,38 @@
+name = "portfolio-auth"
+main = "auth-worker.js"
+compatibility_date = "2026-01-01"
+
+# Serve the worker at auth.prashu.dev (the domain must be on your Cloudflare account).
+routes = [{ pattern = "auth.prashu.dev", custom_domain = true }]
+
+[vars]
+SITE_ORIGIN = "https://prashu.dev"
+ISSUER = "https://auth.prashu.dev"
+GOOGLE_CLIENT_ID = "REPLACE_WITH_YOUR_CLIENT_ID.apps.googleusercontent.com"
+SESSION_TTL_SECONDS = "14400"          # 4 hours
+
+# Optional: restrict who can sign in. Leave both empty to allow any verified Google account.
+ALLOWED_EMAILS = ""                    # "me@gmail.com,friend@gmail.com"
+ALLOWED_DOMAINS = ""                   # "iitm.ac.in"
+
+# Output of: node gen-keys.mjs   (the PUBLIC key only)
+JWT_PUBLIC_JWK = '{"kty":"EC","crv":"P-256","x":"...","y":"...","kid":"..."}'
+
+# Which project id (from data-project in index.html) goes where.
+# "callback" is the endpoint on the project server that verifies the ticket.
+# Projects not listed here answer "not available yet" in the UI.
+PROJECTS = '''{
+  "metallurgy":     { "callback": "https://metallurgy.prashu.dev/auth/callback" },
+  "yt-multiviewer": { "callback": "https://yt.prashu.dev/auth/callback" }
+}'''
+
+# Secret (never put it in this file):  npx wrangler secret put JWT_PRIVATE_JWK
+
+# Optional rate limiting (check Cloudflare docs for the current syntax), then enable the
+# commented block in auth-worker.js:
+# [[ratelimits]]
+# name = "RL"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 20
+#   period = 60
